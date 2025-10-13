@@ -4,6 +4,7 @@ namespace E_Commerce.API.Controllers
 {
     [ApiController]
     [Route("api/[controller]")] //BaseUrl/api/WeatherForecast
+
     //Inherit ControllerBase 
     //API controller inherit from ControllerBase
     //MVC controller inherit from Controller that inherits ControllerBase
