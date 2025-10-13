@@ -34,3 +34,14 @@ namespace E_Commerce.API
         }
     }
 }
+
+
+//Module ==> Entities / Models
+//Product Module
+//3 Entities ==> [Product, ProductType, ProductBrand]
+//Product ==> int Id, string Name, string Description, decimal Price, string PictureUrl, ProductType ProductType, ProductBrand ProductBrand
+//ProductType ==> int Id, string Name
+//ProductBrand ==> int Id, string Name
+//Relationships ==> 1-M : Product , ProductType || 1-M : Product , ProductBrand
+
+//DomainModels , Domain ==> Core folder
