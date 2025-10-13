@@ -1,6 +1,7 @@
 
 using Presistence.Data;
 using Microsoft.EntityFrameworkCore;
+using Domain.Contacts;
 namespace E_Commerce.API
 {
     public class Program
@@ -19,7 +20,13 @@ namespace E_Commerce.API
             {
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
             });
+            builder.Services.AddScoped<IDataSeeding, DataSeeding>();
+
             var app = builder.Build();
+
+         using var scope = app.Services.CreateScope();
+            var objOfDataSeeding = scope.ServiceProvider.GetRequiredService<IDataSeeding>();
+            objOfDataSeeding.SeedData();
 
             // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())
