@@ -2,6 +2,6 @@
 {
     public interface IDataSeeding
     {
-        void SeedData();//Implementation in Database
+        Task SeedDataAsync();//Implementation in Database
     }
 }
