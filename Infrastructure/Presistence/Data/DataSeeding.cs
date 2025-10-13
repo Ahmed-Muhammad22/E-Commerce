@@ -6,43 +6,43 @@ namespace Presistence.Data
 {
     public class DataSeeding(StoreDbContext _dbContext) : IDataSeeding
     {
-        public void SeedData()
+        public async Task SeedDataAsync()
         {
             try
             {
+                var pendingMigrations = await _dbContext.Database.GetPendingMigrationsAsync();
                 //Any pending migration ==> apply database
-                if (_dbContext.Database.GetPendingMigrations().Any())
+                if ( pendingMigrations.Any())
                 {
-                    _dbContext.Database.Migrate();
+                  await _dbContext.Database.MigrateAsync();
                 }
                 if (!_dbContext.ProductBrands.Any())
                 {
-                    var ProductbrandsData = File.ReadAllText("..\\Infrastructure\\Presistence\\Data\\DataSeeding\\brands.json");
+                    var ProductbrandsData = File.OpenRead("..\\Infrastructure\\Presistence\\Data\\DataSeeding\\brands.json");
                     //json data to c# object
-                    var Productbrands = JsonSerializer.Deserialize<List<ProductBrand>>(ProductbrandsData);
+                    var Productbrands = await JsonSerializer.DeserializeAsync<List<ProductBrand>>(ProductbrandsData);
                     if (Productbrands != null && Productbrands.Any())
-                        _dbContext.ProductBrands.AddRange(Productbrands);
+                       await _dbContext.ProductBrands.AddRangeAsync(Productbrands);
 
                 }
                 if (!_dbContext.ProductTypes.Any())
                 {
-                    var ProductTypesData = File.ReadAllText("..\\Infrastructure\\Presistence\\Data\\DataSeeding\\types.json");
+                    var ProductTypesData = File.OpenRead("..\\Infrastructure\\Presistence\\Data\\DataSeeding\\types.json");
                     //json data to c# object
-                    var ProductTypes = JsonSerializer.Deserialize<List<ProductType>>(ProductTypesData);
+                    var ProductTypes = await JsonSerializer.DeserializeAsync<List<ProductType>>(ProductTypesData);
 
                     if (ProductTypes != null && ProductTypes.Any())
-                        _dbContext.ProductTypes.AddRange(ProductTypes);
+                      await _dbContext.ProductTypes.AddRangeAsync(ProductTypes);
                 }
                 if (!_dbContext.Products.Any())
                 {
-                    var ProductData = File.ReadAllText("..\\Infrastructure\\Presistence\\Data\\DataSeeding\\products.json");
+                    var ProductData = File.OpenRead("..\\Infrastructure\\Presistence\\Data\\DataSeeding\\products.json");
                     //json data to c# object
-                    var Products = JsonSerializer.Deserialize<List<Product>>(ProductData);
+                    var Products = await JsonSerializer.DeserializeAsync<List<Product>>(ProductData);
                     if (Products != null && Products.Any())
-                        _dbContext.Products.AddRange(Products);
-
+                      await _dbContext.Products.AddRangeAsync(Products);
                 }
-                _dbContext.SaveChanges();
+              await _dbContext.SaveChangesAsync();
             }
             catch (Exception ex)
             {
