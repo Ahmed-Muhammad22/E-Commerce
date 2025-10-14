@@ -2,6 +2,7 @@
 using Presistence.Data;
 using Microsoft.EntityFrameworkCore;
 using Domain.Contacts;
+using Presistence.Repositories;
 namespace E_Commerce.API
 {
     public class Program
@@ -21,6 +22,7 @@ namespace E_Commerce.API
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
             });
             builder.Services.AddScoped<IDataSeeding, DataSeeding>();
+            builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 
             var app = builder.Build();
 
