@@ -3,6 +3,7 @@ using Presistence.Data;
 using Microsoft.EntityFrameworkCore;
 using Domain.Contacts;
 using Presistence.Repositories;
+using Services;
 namespace E_Commerce.API
 {
     public class Program
@@ -23,6 +24,7 @@ namespace E_Commerce.API
             });
             builder.Services.AddScoped<IDataSeeding, DataSeeding>();
             builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
+            builder.Services.AddAutoMapper(cfg => { }, typeof(AssemblyReference).Assembly);
 
             var app = builder.Build();
 
