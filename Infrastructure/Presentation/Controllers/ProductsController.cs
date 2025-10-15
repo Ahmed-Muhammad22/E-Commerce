@@ -1,0 +1,39 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using Services.Abstraction.Contracts;
+using Shared.Dtos;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Presentation.Controllers
+{
+    [Route("api/[controller]")] 
+    [ApiController]
+    public class ProductsController(IServiceManager _serviceManager) : ControllerBase
+    {
+        //EndPoint ==> Get All Products
+        [HttpGet] //BaseUrl/api/Products [Get]
+        public async Task<ActionResult<IEnumerable<ProductResultDto>>> GetAllProducts()
+        => Ok(await _serviceManager.ProductService.GetAllProductsAsync());
+
+        //EndPoint ==> Get All Brands
+        [HttpGet("Brands")] //BaseUrl/api/Products/Brands [Get]
+        public async Task<ActionResult<IEnumerable<BrandResultDto>>> GetAllBrands()
+        => Ok(await _serviceManager.ProductService.GetAllBrandsAsync());
+
+        //EndPoint ==> Get All Types
+        [HttpGet("Types")] //BaseUrl/api/Products/Types [Get]
+        public async Task<ActionResult<IEnumerable<TypeResultDto>>> GetAllTypes()
+            => Ok(await _serviceManager.ProductService.GetAllTypesAsync());
+
+        //EndPoint ==> Get Product By Id
+        [HttpGet("{id:int}")] //BaseUrl/api/Products/10 [HttpGet]
+        public async Task<ActionResult<ProductResultDto>> GetProductById(int id)
+        => Ok(await _serviceManager.ProductService.GetProductByIdAsync(id));
+
+
+
+    }
+}
