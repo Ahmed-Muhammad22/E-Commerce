@@ -8,7 +8,7 @@ namespace E_Commerce.API.Controllers
     [ApiController]
     public class ProductController : ControllerBase
     {
-        [HttpGet("{id}")] //BaseUrl/api/Product/100 [HttpGet]
+        [HttpGet("{id}")]  //BaseUrl/api/Product/100 [HttpGet]
         public ActionResult<Product> GetProduct(int id) { 
         
         return new Product() { Id = id } ;
