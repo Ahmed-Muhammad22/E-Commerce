@@ -2,6 +2,10 @@
 using Presistence.Data;
 using Microsoft.EntityFrameworkCore;
 using Domain.Contacts;
+using Presistence.Repositories;
+using Services;
+using Services.Abstraction.Contracts;
+using Services.Implementations;
 namespace E_Commerce.API
 {
     public class Program
@@ -21,6 +25,9 @@ namespace E_Commerce.API
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
             });
             builder.Services.AddScoped<IDataSeeding, DataSeeding>();
+            builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
+            builder.Services.AddAutoMapper(cfg => { }, typeof(AssemblyReference).Assembly);
+            builder.Services.AddScoped<IServiceManager, ServiceManager>();
 
             var app = builder.Build();
 
@@ -36,7 +43,7 @@ namespace E_Commerce.API
             }
 
             app.UseHttpsRedirection();
-
+            app.UseStaticFiles();
             app.UseAuthorization();
 
 
