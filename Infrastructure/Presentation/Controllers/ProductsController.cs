@@ -15,17 +15,17 @@ namespace Presentation.Controllers
     {
         //EndPoint ==> Get All Products
         [HttpGet] //BaseUrl/api/Products [Get]
-        public async Task<ActionResult<IEnumerable<ProductResultDto>>> GetAllProducts()
+        public async Task<ActionResult<IEnumerable<ProductResultDto>>> GetAllProductsAsync()
         => Ok(await _serviceManager.ProductService.GetAllProductsAsync());
 
         //EndPoint ==> Get All Brands
         [HttpGet("Brands")] //BaseUrl/api/Products/Brands [Get]
-        public async Task<ActionResult<IEnumerable<BrandResultDto>>> GetAllBrands()
+        public async Task<ActionResult<IEnumerable<BrandResultDto>>> GetAllBrandsAsync()
         => Ok(await _serviceManager.ProductService.GetAllBrandsAsync());
 
         //EndPoint ==> Get All Types
         [HttpGet("Types")] //BaseUrl/api/Products/Types [Get]
-        public async Task<ActionResult<IEnumerable<TypeResultDto>>> GetAllTypes()
+        public async Task<ActionResult<IEnumerable<TypeResultDto>>> GetAllTypesAsync()
             => Ok(await _serviceManager.ProductService.GetAllTypesAsync());
 
         //EndPoint ==> Get Product By Id
