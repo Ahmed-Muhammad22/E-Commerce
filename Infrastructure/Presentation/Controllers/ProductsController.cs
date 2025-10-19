@@ -15,8 +15,8 @@ namespace Presentation.Controllers
     {
         //EndPoint ==> Get All Products
         [HttpGet] //BaseUrl/api/Products [Get]
-        public async Task<ActionResult<IEnumerable<ProductResultDto>>> GetAllProductsAsync()
-        => Ok(await _serviceManager.ProductService.GetAllProductsAsync());
+        public async Task<ActionResult<IEnumerable<ProductResultDto>>> GetAllProductsAsync(int? typeId, int? brandId)
+        => Ok(await _serviceManager.ProductService.GetAllProductsAsync(typeId,brandId));
 
         //EndPoint ==> Get All Brands
         [HttpGet("Brands")] //BaseUrl/api/Products/Brands [Get]
