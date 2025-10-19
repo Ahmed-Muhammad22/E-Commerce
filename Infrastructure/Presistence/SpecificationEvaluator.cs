@@ -20,6 +20,8 @@ namespace Presistence
             {
                 //foreach (var expression in specifications.IncludeExpressions)
                 //    query = query.Include(expression);
+                //dbContext.Products.Where(p=> p.Id==10).Include(p => p.ProductBrand)
+                //dbContext.Products.Where(p=> p.Id==10).Include(p => p.ProductBrand).Include(p => p.ProductType)
                 query = specifications.IncludeExpressions
                         .Aggregate(query, (currentQuery, expression) => currentQuery.Include(expression));
             }
