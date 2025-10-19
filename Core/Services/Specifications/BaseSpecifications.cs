@@ -13,7 +13,7 @@ namespace Services.Specifications
         }
         public Expression<Func<TEntity, bool>>? Criteria { get; private set; }
 
-        public List<Expression<Func<TEntity, object>>> IncludeExpressions { get; } = [];
+        public List<Expression<Func<TEntity, object>>> IncludeExpressions { get; } = new();
         //AddIncludes(p => p.ProductBrand)
         //AddIncludes(p => p.ProductType)
         protected void AddIncludes(Expression<Func<TEntity, object>> includeExpression)
