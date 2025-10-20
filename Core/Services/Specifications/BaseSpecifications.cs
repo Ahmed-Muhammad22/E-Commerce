@@ -39,11 +39,19 @@ namespace Services.Specifications
         #endregion
 
         #region Pagination [Skip , Take]
-        public int Skip => throw new NotImplementedException();
+        public int Skip { get; private set; }
 
-        public int Take => throw new NotImplementedException();
+        public int Take { get; private set; }
 
-        public bool IsPaginated => throw new NotImplementedException();
+        public bool IsPaginated { get; private set; }
+
+        protected void ApplyPagination(int pageSize, int pageIndex)
+        {
+            //10,2
+            IsPaginated = true;
+            Take = pageSize;//10 //take the second 10 products
+            Skip = (pageIndex - 1) * pageSize;//(2-1)*10=10 first 10 products 
+        }
         #endregion
 
     }
