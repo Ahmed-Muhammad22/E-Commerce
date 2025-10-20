@@ -15,6 +15,11 @@ namespace Presistence
             if (specifications.Criteria != null)
                 query = query.Where(specifications.Criteria);
             
+            if (specifications.OrderBy != null)
+                query = query.OrderBy(specifications.OrderBy);
+            if (specifications.OrderByDescending != null)
+                query = query.OrderByDescending(specifications.OrderByDescending);
+
             // Apply includes
             if (specifications.IncludeExpressions != null && specifications.IncludeExpressions.Count > 0)
             {
