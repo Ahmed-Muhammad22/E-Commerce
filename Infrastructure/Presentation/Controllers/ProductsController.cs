@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Services.Abstraction.Contracts;
 using Shared.Dtos;
+using Shared.Enums;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -15,8 +16,8 @@ namespace Presentation.Controllers
     {
         //EndPoint ==> Get All Products
         [HttpGet] //BaseUrl/api/Products [Get]
-        public async Task<ActionResult<IEnumerable<ProductResultDto>>> GetAllProductsAsync(int? typeId, int? brandId)
-        => Ok(await _serviceManager.ProductService.GetAllProductsAsync(typeId,brandId));
+        public async Task<ActionResult<IEnumerable<ProductResultDto>>> GetAllProductsAsync(int? typeId, int? brandId, ProductSortingOptions sort)
+        => Ok(await _serviceManager.ProductService.GetAllProductsAsync(typeId,brandId,sort));
 
         //EndPoint ==> Get All Brands
         [HttpGet("Brands")] //BaseUrl/api/Products/Brands [Get]
