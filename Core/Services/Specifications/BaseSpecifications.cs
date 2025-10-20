@@ -31,10 +31,20 @@ namespace Services.Specifications
 
         public Expression<Func<TEntity, object>> OrderByDescending { get; private set; }
 
+        
         protected void AddOrderBy(Expression<Func<TEntity, object>> orderByExpression) => OrderBy = orderByExpression;
         
         protected void AddOrderByDescending(Expression<Func<TEntity, object>> orderByDescExpression) => OrderByDescending = orderByDescExpression;
 
         #endregion
+
+        #region Pagination [Skip , Take]
+        public int Skip => throw new NotImplementedException();
+
+        public int Take => throw new NotImplementedException();
+
+        public bool IsPaginated => throw new NotImplementedException();
+        #endregion
+
     }
 }
