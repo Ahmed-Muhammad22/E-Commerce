@@ -12,7 +12,7 @@ namespace Shared
 
         public string? Search { get; set; }
 
-        public int PageIndex { get; set; }
+        public int PageIndex { get; set; } = 1;
         
         private int _pageSize = defaultPageSize;
         public int PageSize
