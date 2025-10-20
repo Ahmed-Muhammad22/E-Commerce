@@ -1,4 +1,5 @@
 ﻿using Shared.Dtos;
+using Shared.Enums;
 using System.Runtime.InteropServices;
 
 namespace Services.Abstraction.Contracts
@@ -6,7 +7,7 @@ namespace Services.Abstraction.Contracts
     public interface IProductService
     {
         //GetAllProducts
-        Task<IEnumerable<ProductResultDto>> GetAllProductsAsync(int? typeId, int? brandId);
+        Task<IEnumerable<ProductResultDto>> GetAllProductsAsync(int? typeId, int? brandId, ProductSortingOptions sort);
         //GetAllBrands
         Task<IEnumerable<BrandResultDto>> GetAllBrandsAsync();
         //GetAllTypes
