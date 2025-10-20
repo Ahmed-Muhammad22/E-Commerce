@@ -34,6 +34,9 @@ namespace Services.Specifications
                 default:
                     break;
             }
+
+            //Pagination
+            ApplyPagination(parameters.PageSize, parameters.PageIndex);
         }
         //Get Product By Id ==> Included Types and Brands [Include] + Where [Criteria]
         public ProductWithBrandAndTypeSpecifications(int id) : base(p => p.Id == id)
