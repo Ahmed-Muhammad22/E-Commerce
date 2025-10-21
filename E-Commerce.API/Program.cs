@@ -6,6 +6,7 @@ using Presistence.Repositories;
 using Services;
 using Services.Abstraction.Contracts;
 using Services.Implementations;
+using E_Commerce.API.Middlewares;
 namespace E_Commerce.API
 {
     public class Program
@@ -36,6 +37,7 @@ namespace E_Commerce.API
           await objOfDataSeeding.SeedDataAsync();
 
             // Configure the HTTP request pipeline.
+            app.UseMiddleware<GlobalExceptionHandlingMiddleware>();
             if (app.Environment.IsDevelopment())
             {
                 app.UseSwagger(); //Middlewares ==> swagger 
