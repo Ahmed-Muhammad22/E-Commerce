@@ -42,8 +42,9 @@ namespace Services.Implementations
         {
             var specifications = new ProductWithBrandAndTypeSpecifications(id);
             var product = await _unitOfWork.GetRepository<Product, int>().GetByIdAsync(specifications);
-            var productResult = _mapper.Map<ProductResultDto>(product);
-            return productResult;
+            //var productResult = _mapper.Map<ProductResultDto>(product);
+            //return productResult;
+            return product is null ? throw new Domain.Exceptions.ProductNotFoundException(id):_mapper.Map<ProductResultDto>(product);
         }
     }
 }
