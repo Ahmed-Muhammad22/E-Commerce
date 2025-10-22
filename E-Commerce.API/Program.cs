@@ -7,6 +7,8 @@ using Services;
 using Services.Abstraction.Contracts;
 using Services.Implementations;
 using E_Commerce.API.Middlewares;
+using Microsoft.AspNetCore.Mvc;
+using E_Commerce.API.Factories;
 namespace E_Commerce.API
 {
     public class Program
@@ -21,6 +23,10 @@ namespace E_Commerce.API
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen();
+            builder.Services.Configure<ApiBehaviorOptions>(options =>
+            {
+                options.InvalidModelStateResponseFactory =ApiResponseFactory.CustomValidationErrorResponse;
+            });
             builder.Services.AddDbContext<StoreDbContext>(options =>
             {
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
