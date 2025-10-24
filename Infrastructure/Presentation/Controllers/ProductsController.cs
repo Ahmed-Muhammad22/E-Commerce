@@ -1,6 +1,10 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
 using Services.Abstraction.Contracts;
+using Shared;
 using Shared.Dtos;
+using Shared.Enums;
+using Shared.ErrorModels;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -15,19 +19,23 @@ namespace Presentation.Controllers
     {
         //EndPoint ==> Get All Products
         [HttpGet] //BaseUrl/api/Products [Get]
-        public async Task<ActionResult<IEnumerable<ProductResultDto>>> GetAllProducts()
-        => Ok(await _serviceManager.ProductService.GetAllProductsAsync());
+        public async Task<ActionResult<PaginatedResult<ProductResultDto>>> GetAllProductsAsync([FromQuery]ProductSpecificationParameters parameters)
+        => Ok(await _serviceManager.ProductService.GetAllProductsAsync(parameters));
 
         //EndPoint ==> Get All Brands
         [HttpGet("Brands")] //BaseUrl/api/Products/Brands [Get]
-        public async Task<ActionResult<IEnumerable<BrandResultDto>>> GetAllBrands()
+        public async Task<ActionResult<IEnumerable<BrandResultDto>>> GetAllBrandsAsync()
         => Ok(await _serviceManager.ProductService.GetAllBrandsAsync());
 
         //EndPoint ==> Get All Types
         [HttpGet("Types")] //BaseUrl/api/Products/Types [Get]
-        public async Task<ActionResult<IEnumerable<TypeResultDto>>> GetAllTypes()
+        public async Task<ActionResult<IEnumerable<TypeResultDto>>> GetAllTypesAsync()
             => Ok(await _serviceManager.ProductService.GetAllTypesAsync());
 
+        [ProducesResponseType(typeof(ProductResultDto), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ErrorDetails), StatusCodes.Status500InternalServerError)]
+        [ProducesResponseType(typeof(ErrorDetails), StatusCodes.Status404NotFound)]
+        [ProducesResponseType(typeof(ValidationErrorResponse), StatusCodes.Status400BadRequest)]
         //EndPoint ==> Get Product By Id
         [HttpGet("{id:int}")] //BaseUrl/api/Products/10 [HttpGet]
         public async Task<ActionResult<ProductResultDto>> GetProductById(int id)
