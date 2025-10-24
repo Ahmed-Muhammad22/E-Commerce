@@ -4,7 +4,7 @@ using Domain.Entities.ProductModule;
 using Services.Abstraction.Contracts;
 using Services.Specifications;
 using Shared;
-using Shared.Dtos;
+using Shared.Dtos.ProductModule;
 using Shared.Enums;
 
 namespace Services.Implementations
