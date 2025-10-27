@@ -1,8 +1,10 @@
 ﻿using Domain.Entities.IdentityModule;
 using Domain.Exceptions;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 using Services.Abstraction.Contracts;
+using Shared.Common;
 using Shared.Dtos.IdentityModule;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
@@ -10,7 +12,7 @@ using System.Text;
 
 namespace Services.Implementations
 {
-    internal class AuthenticationService(UserManager<User> _userManager) : IAuthenticationService
+    internal class AuthenticationService(UserManager<User> _userManager, IOptions<JwtOptions> _options) : IAuthenticationService
     {
         public async Task<UserResultDto> LoginAsync(LoginDto loginDto)
         {
@@ -47,6 +49,7 @@ namespace Services.Implementations
         //Helper Method
         private async Task<string> CreateTokenAsync (User user)
         {
+            var jwtOptions = _options.Value;
             //Claims
             //Name , email , roles [m-m]
             var claims = new List<Claim>
@@ -59,10 +62,10 @@ namespace Services.Implementations
                 claims.Add(new Claim(ClaimTypes.Role, role));
             //Secret key ==> SymmetricSecurityKey
             //484bd5750fba4b2517bc99c7f7142e565b2c547cec12060545d5f02326842e2e
-            var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes("484bd5750fba4b2517bc99c7f7142e565b2c547cec12060545d5f02326842e2e"));
+            var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtOptions.SecretKey));
             //Algorithm [algorithm + key]
             var signInCreds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
-            var token = new JwtSecurityToken(issuer: "https://localhost:7232",audience:"AngularProject",claims:claims,expires:DateTime.UtcNow.AddDays(30),signingCredentials:signInCreds);
+            var token = new JwtSecurityToken(issuer: jwtOptions.Issuer ,audience:jwtOptions.Audience,claims:claims,expires:DateTime.UtcNow.AddDays(jwtOptions.ExpirationInDays),signingCredentials:signInCreds);
             return new JwtSecurityTokenHandler().WriteToken(token);
         }
     }
