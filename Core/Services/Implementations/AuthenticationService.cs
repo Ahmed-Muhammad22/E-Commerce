@@ -1,4 +1,5 @@
 ﻿using Domain.Entities.IdentityModule;
+using Domain.Exceptions;
 using Microsoft.AspNetCore.Identity;
 using Services.Abstraction.Contracts;
 using Shared.Dtos.IdentityModule;
@@ -11,10 +12,10 @@ namespace Services.Implementations
         {
            //Email already exist [exist ==> acc]
            var user = await _userManager.FindByEmailAsync(loginDto.Email);
-            if (user == null) throw new UnauthorizedAccessException();
+            if (user == null) throw new UnauthorizedException();
             //check password
             var result = await _userManager.CheckPasswordAsync(user,loginDto.Password);
-            if (!result) throw new UnauthorizedAccessException();
+            if (!result) throw new UnauthorizedException();
             return new UserResultDto(user.DisplayName, "Token", user.Email);
 
         }
