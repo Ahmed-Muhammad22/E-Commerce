@@ -15,7 +15,7 @@ namespace Services.Specifications
         {
             AddIncludes(o => o.orderItems);
             AddIncludes(o => o.DeliveryMethod);
-            AddIncludes(o => o.OrderDate);
+            AddOrderBy(o => o.OrderDate);
         }
     }
  }
