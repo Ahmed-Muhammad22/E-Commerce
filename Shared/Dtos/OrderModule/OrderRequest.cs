@@ -5,6 +5,6 @@
         public string BasketId { get; init; } = string.Empty;
         public AddressDto ShippingAddress {  get; init; }
 
-        public int? DeliveryMethodId { get; init; }
+        public int DeliveryMethodId { get; init; }
     }
 }
