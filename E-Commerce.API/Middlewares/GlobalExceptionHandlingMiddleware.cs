@@ -43,22 +43,31 @@ namespace E_Commerce.API.Middlewares
             //1) Change status code 
             //context.Response.StatusCode = (int)HttpStatusCode.InternalServerError;
             //context.Response.StatusCode = StatusCodes.Status500InternalServerError;
-            context.Response.StatusCode = ex switch
-            {
-               NotFoundException => StatusCodes.Status404NotFound,
-               (_) => StatusCodes.Status500InternalServerError
-            };
             //2) change content type
             context.Response.ContentType = "application/json";
             //3) write response in body
             var response = new ErrorDetails()
-            {
-                StatusCode = context.Response.StatusCode,
+            {    
                 ErrorMessage = ex.Message
-            }.ToString();
-            await context.Response.WriteAsync(response);
+            };
+            context.Response.StatusCode = ex switch
+            {
+               NotFoundException => StatusCodes.Status404NotFound,
+               UnauthorizedException => StatusCodes.Status401Unauthorized,
+               ValidationException  validationException => HandleValidationException(validationException, response),
+               (_) => StatusCodes.Status500InternalServerError
+            };
+            //StatusCode = context.Response.StatusCode,
+            response.StatusCode= context.Response.StatusCode;
+            await context.Response.WriteAsync(response.ToString());
 
             //await context.Response.WriteAsJsonAsync(response);
+        }
+
+        private int HandleValidationException(ValidationException validationException, ErrorDetails response)
+        {
+            response.Errors = validationException.Errors;
+            return StatusCodes.Status400BadRequest;
         }
     }
 }
