@@ -9,7 +9,7 @@ using Stripe;
 
 namespace Services.Implementations
 {
-    internal class PaymentService(IConfiguration _configuration, IBasketRepository _basketRepository,
+    public class PaymentService(IConfiguration _configuration, IBasketRepository _basketRepository,
         IUnitOfWork _unitOfWork, IMapper _mapper) : IPaymentService
     {
         //public async Task<BasketDto> CreateOrUpdatePaymentIntentAsync(string basketId)
@@ -91,7 +91,7 @@ namespace Services.Implementations
             if (string.IsNullOrEmpty(basket.PaymentIntentId))
             {
                 //create new paymentIntent
-                var options = new PaymentIntentCreateOptions
+                var options = new PaymentIntentCreateOptions()
                 {
                     Amount = amount,
                     Currency = "USD",
@@ -109,7 +109,7 @@ namespace Services.Implementations
                 //4- Admin db ==> change delivery method price
 
                 //update existing paymentIntent
-                var options = new PaymentIntentUpdateOptions
+                var options = new PaymentIntentUpdateOptions()
                 {
                     Amount = amount //new amount
                 };
