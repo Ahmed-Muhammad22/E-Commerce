@@ -1,5 +1,6 @@
 ﻿using Domain.Contacts;
 using Domain.Entities.IdentityModule;
+using Domain.Entities.OrderModule;
 using Domain.Entities.ProductModule;
 using Microsoft.AspNetCore.Identity;
 using System.Text.Json;
@@ -46,6 +47,15 @@ namespace Presistence.Data
                     if (Products != null && Products.Any())
                       await _dbContext.Products.AddRangeAsync(Products);
                 }
+                if (!_dbContext.DeliveryMethods.Any())
+                {
+                    var deliveryMethodsData = File.OpenRead("..\\Infrastructure\\Presistence\\Data\\DataSeeding\\delivery.json");
+                    //json data to c# object
+                    var deliveryMethods = await JsonSerializer.DeserializeAsync<List<DeliveryMethod>>(deliveryMethodsData);
+                    if (deliveryMethods != null && deliveryMethods.Any())
+                        await _dbContext.DeliveryMethods.AddRangeAsync(deliveryMethods);
+                }
+                ;
               await _dbContext.SaveChangesAsync();
             }
             catch (Exception ex)
