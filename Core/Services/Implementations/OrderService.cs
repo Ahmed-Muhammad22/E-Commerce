@@ -27,16 +27,23 @@ namespace Services.Implementations
                     .GetByIdAsync(item.Id) ?? throw new ProductNotFoundException(item.Id);
                 orderItems.Add(CreateOrderItem(product,item));
             }
-
+            var orderRepo = _unitOfWork.GetRepository<Order, Guid>();
             //3-GetDeliveryMethod ==> DeliveryMethodId ==> DB
             var deliveryMethod = await _unitOfWork.GetRepository<DeliveryMethod, int>()
                 .GetByIdAsync(orderRequest.DeliveryMethodId)
                 ?? throw new DeliveryMethodNotFoundException(orderRequest.DeliveryMethodId);
+            var orderExist = await orderRepo.GetByIdAsync(new OrderWithPaymentIntentIdSpecifications(basket.PaymentIntentId));
+            if (orderExist != null)
+            {
+                orderRepo.Delete(orderExist);
+                //OrderItems ==> order
+            }
+            
             //4-Calculate SubTotal ==> OrderItems==> OrderItem.Price * OrderItem.Quantity
             var subTotal = orderItems.Sum(o => o.Price * o.Quantity);
             //5-Create obj from order ==> params , Add DB , SaveChanges
-            var orderToCreate = new Order(userEmail, address, orderItems, deliveryMethod, subTotal);
-            await _unitOfWork.GetRepository<Order, Guid>().AddAsync(orderToCreate);
+            var orderToCreate = new Order(userEmail, address, orderItems, deliveryMethod, subTotal, basket.PaymentIntentId);
+            await orderRepo.AddAsync(orderToCreate);
             await _unitOfWork.SaveChangesAsync();
             //6-Mapping order to OrderResult
             return _mapper.Map<OrderResult>(orderToCreate);
