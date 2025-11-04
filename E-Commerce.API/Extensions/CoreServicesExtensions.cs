@@ -18,6 +18,7 @@ namespace E_Commerce.API.Extensions
             services.AddScoped<IPaymentService, PaymentService>();
             services.AddScoped<IOrderService, OrderService>();
             services.AddScoped<IBasketService, BasketService>();
+            services.AddScoped<ICacheService, CacheService>();
 
             services.AddScoped<Func<IProductService>>(provider => 
             () => provider.GetRequiredService<IProductService>()
@@ -33,6 +34,9 @@ namespace E_Commerce.API.Extensions
             );
             services.AddScoped<Func<IBasketService>>(provider =>
             () => provider.GetRequiredService<IBasketService>()
+            );
+            services.AddScoped<Func<ICacheService>>(provider =>
+            () => provider.GetRequiredService<ICacheService>()
             );
             services.Configure<JwtOptions>(configuration.GetSection("JwtOptions"));//IOptions
             return services;
