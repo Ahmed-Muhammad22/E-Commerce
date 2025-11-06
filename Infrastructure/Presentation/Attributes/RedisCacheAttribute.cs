@@ -33,7 +33,7 @@ namespace Presentation.Attributes
             //Cache the data
             if (resultContext.Result is OkObjectResult okObjectResult)
             {
-                await cacheService.SetCacheValueAsync(key, okObjectResult, TimeSpan.FromSeconds(durationInSeconds));
+                await cacheService.SetCacheValueAsync(key, okObjectResult.Value, TimeSpan.FromSeconds(durationInSeconds));
             }
         }
 
