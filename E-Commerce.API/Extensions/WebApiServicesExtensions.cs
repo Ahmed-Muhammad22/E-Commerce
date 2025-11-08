@@ -8,9 +8,21 @@ namespace E_Commerce.API.Extensions
 {
     public static class WebApiServicesExtensions
     {
-        public static IServiceCollection AddWebApiServices(this IServiceCollection services)
+        public static IServiceCollection AddWebApiServices(this IServiceCollection services, IConfiguration _configuration)
         {
             services.AddControllers();
+            var frontUrl = _configuration.GetSection("URLS")["FrontUrl"];
+            services.AddCors(options =>
+            {
+                //Url ==> url angular project [client]
+                //Headers, Methods [GET, POST]
+                options.AddPolicy("CorsPolicy", builder =>
+                {
+                    builder.AllowAnyHeader()
+                    .AllowAnyMethod()
+                    .WithOrigins(frontUrl);
+                });
+            });
             services.Configure<ApiBehaviorOptions>(options =>
             {
                 options.InvalidModelStateResponseFactory = ApiResponseFactory.CustomValidationErrorResponse;
