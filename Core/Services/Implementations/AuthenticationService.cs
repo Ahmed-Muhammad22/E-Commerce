@@ -15,7 +15,7 @@ using System.Text;
 
 namespace Services.Implementations
 {
-    internal class AuthenticationService(UserManager<User> _userManager, IOptions<JwtOptions> _options, IMapper _mapper) : IAuthenticationService
+    public class AuthenticationService(UserManager<User> _userManager, IOptions<JwtOptions> _options, IMapper _mapper) : IAuthenticationService
     {
         public async Task<bool> CheckEmailExistAsync(string userEmail)
         {
