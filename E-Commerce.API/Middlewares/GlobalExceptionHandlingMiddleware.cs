@@ -1,0 +1,73 @@
+﻿using Domain.Exceptions;
+using Shared.ErrorModels;
+using System.Net;
+namespace E_Commerce.API.Middlewares
+{
+    public class GlobalExceptionHandlingMiddleware 
+    {
+        private readonly RequestDelegate _next;
+        private readonly ILogger<GlobalExceptionHandlingMiddleware> _logger;
+        public GlobalExceptionHandlingMiddleware(RequestDelegate next, ILogger<GlobalExceptionHandlingMiddleware> logger)
+        {
+            _logger = logger;
+            _next = next;
+        }
+        public async Task InvokeAsync(HttpContext context)
+        {
+            try
+            {
+                await _next(context);//404 product not found throw ex ,500 internal server error
+                if(context.Response.StatusCode == StatusCodes.Status404NotFound)
+                    await HandleNotFoundApiAsync(context);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError($"Something went wrong ==> : {ex.Message}");
+                await HandleExceptionAsync(context, ex);
+            }
+        }
+
+        private async Task HandleNotFoundApiAsync(HttpContext context)
+        {
+            context.Response.ContentType = "application/json";
+            var response = new ErrorDetails()
+            {
+                StatusCode = StatusCodes.Status404NotFound,
+                ErrorMessage = $"The endpoint with url {context.Request.Path} not found"
+            }.ToString();
+            await context.Response.WriteAsync(response);
+        }
+
+        private async Task HandleExceptionAsync(HttpContext context, Exception ex)
+        {
+            //1) Change status code 
+            //context.Response.StatusCode = (int)HttpStatusCode.InternalServerError;
+            //context.Response.StatusCode = StatusCodes.Status500InternalServerError;
+            //2) change content type
+            context.Response.ContentType = "application/json";
+            //3) write response in body
+            var response = new ErrorDetails()
+            {    
+                ErrorMessage = ex.Message
+            };
+            context.Response.StatusCode = ex switch
+            {
+               NotFoundException => StatusCodes.Status404NotFound,
+               UnauthorizedException => StatusCodes.Status401Unauthorized,
+               ValidationException  validationException => HandleValidationException(validationException, response),
+               (_) => StatusCodes.Status500InternalServerError
+            };
+            //StatusCode = context.Response.StatusCode,
+            response.StatusCode= context.Response.StatusCode;
+            await context.Response.WriteAsync(response.ToString());
+
+            //await context.Response.WriteAsJsonAsync(response);
+        }
+
+        private int HandleValidationException(ValidationException validationException, ErrorDetails response)
+        {
+            response.Errors = validationException.Errors;
+            return StatusCodes.Status400BadRequest;
+        }
+    }
+}
